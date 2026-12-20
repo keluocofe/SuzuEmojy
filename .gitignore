@@ -47,6 +47,8 @@ SuzuEmojy_Release/
 /win_updater/bin/
 /win_refurbisher/obj/
 /win_refurbisher/bin/
+/winui_frontend/obj/
+/winui_frontend/bin/
 *_wpftmp.csproj
 /nuitka-crash-report.xml
 /nuitka_help.txt

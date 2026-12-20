@@ -1,4 +1,4 @@
-# 🥟 SuzuEmojy
+﻿# 🥟 SuzuEmojy
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Platform">
@@ -21,6 +21,8 @@
 > 快速搜索、智能整理、一键发送，让收藏多年的表情包真正用起来。
 
 当前分支是 Windows 2.x（WPF），解压即用，不依赖 Python 或 Qt。见 [前端说明](docs/windows-native-frontend.md) 和 [本地封包](docs/windows-packaging.md)。下方部分演示图片来自 1.x；旧版源码在对应的 Git 标签。
+
+> **WinUI 3 面板（新增）**：`winui_frontend/` 提供按设计图实现的粉色快速表情面板，以及从侧边栏顶部吉祥物按钮打开的「表情库」管理页。支持收藏与分类夹（置顶/图标/拖动排序）、中文标签检索与搜索历史/标签补全、智能分类、图标/文字侧栏、悬停大图与动图预览、`Ctrl+滚轮` 缩放、本地与剪贴板导入、文件夹自动扫描归类、ZIP 资源包导入/导出/分卷、QQ 聊天表情扫描/导入/导出/清理、相似图片去重、查找相似版本与并排合并、识别图中文字（Windows OCR）、本地 AI 标签、多选与批量操作、回收站与撤销（不再彻底删除）、托盘图标与暂停热键、双全局热键键盘监听独立设置、迷你快速面板（最近/常用/收藏）、开机自启隐藏启动、分区设置页（含外观模式/系统字体/关闭动画）、参考图中的隐藏选项、Win11 小圆角边框开关，以及从 50% 到 250% 的面板 DPI 缩放。构建、运行与发行版打包见 [WinUI 3 面板说明](winui_frontend/README.md)；本版变化见 [WinUI 发行说明](docs/winui-release-notes.md)；迁移审计与剩余项见 [WinUI 迁移资料](docs/winui-migration/README.md)。
 
 💬 **QQ 交流群**：`834586488`（欢迎进群交流心得、反馈 Bug、催更以及分享好看好玩的表情包！）
 
@@ -154,7 +156,9 @@
 SuzuEmojy/
 ├── build_windows.bat     # 双击封包
 ├── build_windows.ps1     # 封包实现
+├── build_winui.ps1       # WinUI 3 面板构建脚本
 ├── win_frontend/         # 原生界面和业务逻辑
+├── winui_frontend/       # WinUI 3 粉色快捷表情面板与表情库管理页
 ├── win_frontend_tests/   # 原生回归测试
 ├── win_launcher/         # 便携启动器
 ├── win_updater/          # Windows 2.x 更新器
@@ -201,6 +205,8 @@ SuzuEmojy/
 
 > **A local meme and emoji sticker manager focused on Windows**  
 > Fast search, categorized organization, and one-click sending—making your meme collection of years truly useful.
+
+> **WinUI 3 panel (new)**: `winui_frontend/` contains a pink quick sticker panel and a full sticker-library manager opened from the mascot button, built with WinUI 3. It supports favorites and categories (pinning, icons, drag ordering), live Chinese tag search with history and completion, smart filters, icon/text sidebar, hover previews with animated stickers, Ctrl+wheel zoom, local and clipboard import, automatic folder scanning with category assignment, ZIP resource-package import/export/splitting, QQ chat-sticker discovery/import/export/cleanup, perceptual-hash duplicate detection, find-similar-versions with side-by-side merging, Windows OCR text recognition, local AI tag suggestions, multi-selection and batch operations, recycle bin with undo, system tray with hotkey pause/resume, two independently recorded global hotkeys, a mini quick panel (recent/frequent/favorites), hidden autostart, a sectioned settings page (appearance mode, system font, disable animations), Windows-style hide-on-leave/focus-loss options, a toggleable small window radius, and DPI-based panel scaling from 50% to 250%. See the [WinUI 3 panel guide](winui_frontend/README.md) for build/run and release packaging instructions, the [WinUI release notes](docs/winui-release-notes.md) for this release, and the [WinUI migration notes](docs/winui-migration/README.md) for the coverage audit and remaining gaps.
 
 <p align="center">
   <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E6%97%A5%E9%97%B4ui.png" width="48%" alt="Day Mode">
@@ -332,7 +338,9 @@ Double-click [`build_windows.bat`](build_windows.bat) to build a package using t
 SuzuEmojy/
 ├── build_windows.bat     # Double-click to build a ZIP
 ├── build_windows.ps1     # Packaging implementation
+├── build_winui.ps1       # WinUI 3 panel build script
 ├── win_frontend/         # Native UI and application logic
+├── winui_frontend/       # WinUI 3 quick sticker panel and library manager
 ├── win_frontend_tests/   # Native regression tests
 ├── win_launcher/         # Portable launcher
 ├── win_updater/          # Windows 2.x updater

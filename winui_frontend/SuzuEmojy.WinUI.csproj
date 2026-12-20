@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>SuzuEmojy.WinUI</RootNamespace>
+    <AssemblyName>SuzuEmojy.WinUI</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+    <ApplicationIcon>..\ico.ico</ApplicationIcon>
+    <BaseOutputPath>..\dist\winui-frontend\</BaseOutputPath>
+    <Version>2.1.2</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.32" />
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\ico.ico" Link="ico.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\data\config.json" Link="data\config.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="sample-data\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="NativeAssets\**\*" Exclude="NativeAssets\README.md">
+      <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\win_frontend\Localization\*.json"
+                      LogicalName="SuzuEmojy.Windows.Localization.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\win_frontend\AboutPageContent.cs" Link="Shared\AboutPageContent.cs" />
+    <Compile Include="..\win_frontend\Desktop\AutoPaste.cs" Link="Shared\Desktop\AutoPaste.cs" />
+    <Compile Include="..\win_frontend\Desktop\WindowsInput.cs" Link="Shared\Desktop\WindowsInput.cs" />
+    <Compile Include="..\win_frontend\Desktop\FileClipboard.cs" Link="Shared\Desktop\FileClipboard.cs" />
+    <Compile Include="..\win_frontend\Desktop\StickerSendMedia.cs" Link="Shared\Desktop\StickerSendMedia.cs" />
+    <Compile Include="..\win_frontend\LibrarySnapshot.cs" Link="Shared\LibrarySnapshot.cs" />
+    <Compile Include="..\win_frontend\LibraryCommands.cs" Link="Shared\LibraryCommands.cs" />
+    <Compile Include="..\win_frontend\LibraryCommandScheduler.cs" Link="Shared\LibraryCommandScheduler.cs" />
+    <Compile Include="..\win_frontend\LibraryEditPreview.cs" Link="Shared\LibraryEditPreview.cs" />
+    <Compile Include="..\win_frontend\GifPreview.cs" Link="Shared\GifPreview.cs" />
+    <Compile Include="..\win_frontend\MediaThumbnail.cs" Link="Shared\MediaThumbnail.cs" />
+    <Compile Include="..\win_frontend\PortableLayout.cs" Link="Shared\PortableLayout.cs" />
+    <Compile Include="..\win_frontend\WindowsInstall.cs" Link="Shared\WindowsInstall.cs" />
+    <Compile Include="..\win_frontend\UiLanguage.cs" Link="Shared\UiLanguage.cs" />
+    <Compile Include="..\win_frontend\Controls\PreviewFrames.cs" Link="Shared\PreviewFrames.cs" />
+    <Compile Include="..\win_frontend\Runtime\**\*.cs" Link="Shared\Runtime\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\win_updater\PackageLayout.cs" Link="Shared\Updater\PackageLayout.cs" />
+    <Compile Include="..\win_updater\UpdateTransaction.cs" Link="Shared\Updater\UpdateTransaction.cs" />
+    <Compile Include="..\win_updater\UpdateGate.cs" Link="Shared\Updater\UpdateGate.cs" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(SuzuVerify)'=='true'">
+    <DefineConstants>$(DefineConstants);SUZU_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(SuzuVerify)'=='true'">
+    <Compile Include="..\winui_frontend_tests\MainWindow.*.cs" Link="Verification\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

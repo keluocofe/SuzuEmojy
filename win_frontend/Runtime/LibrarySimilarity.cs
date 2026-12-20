@@ -22,7 +22,7 @@ internal static class LibrarySimilarity
     }
 
     internal static LibraryResult? TryRun(string data, LibraryCommand request, CancellationToken token,
-        IProgress<LibraryProgress>? progress, bool indexOnly = false)
+        IProgress<LibraryProgress>? progress, bool indexOnly = false, string? referencePath = null)
     {
         if (request.Threshold is < 0 or > 16) throw new ArgumentException("匹配阈值必须为 0–16");
         var snapshot = LibrarySnapshotReader.Read(data, token);
@@ -70,6 +70,28 @@ internal static class LibrarySimilarity
             progress?.Report(new("scan", i + 1, paths.Length, null));
         }
         Flush();
+        if (referencePath != null)
+        {
+            // An external clipboard image never enters the library or its feature cache.
+            var reference=features.FirstOrDefault(f=>string.Equals(f.Path,referencePath,StringComparison.OrdinalIgnoreCase));
+            if(reference==null)
+            {
+                using var input=File.OpenRead(referencePath);
+                reference=Extract(referencePath,input,input.Length,0,token);
+            }
+            var hits=new List<(int distance,Feature feature)>();
+            foreach (var candidate in features)
+            {
+                token.ThrowIfCancellationRequested();
+                if(candidate==reference || candidate.Animated!=reference.Animated) continue;
+                int distance=Distance(reference.Hashes[0],candidate.Hashes[0]);
+                if(reference.Animated ? Matches(reference.Hashes,candidate.Hashes,request.Threshold) : distance<=request.Threshold)
+                    hits.Add((distance,candidate));
+            }
+            var matches=hits.OrderBy(h=>h.distance).ThenByDescending(h=>(long)h.feature.Width*h.feature.Height)
+                .Select(h=>h.feature.Image()).Prepend(reference.Image()).ToArray();
+            return new(hits.Count,0,failed,null,warnings.ToArray(),hits.Count==0 ? [] : [matches],null);
+        }
         return new(0, 0, failed, null, warnings.ToArray(), indexOnly ? [] : Group(features, request.Threshold, token, progress), null);
 
         void Flush()
