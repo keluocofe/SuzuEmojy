@@ -1,195 +1,147 @@
-﻿# 🥟 SuzuEmojy
+﻿# 🥟 SuzuEmojy · WinUI 3 粉色快捷面板
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Platform">
-  <img src="https://img.shields.io/badge/UI-WPF%20%7C%20Fluent%20Design-0078D4?style=flat-square" alt="UI">
+  <img src="https://img.shields.io/badge/UI-WinUI%203%20%7C%20Pink%20Theme-E8707F?style=flat-square" alt="UI">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-orange?style=flat-square" alt="License"></a>
-  <a href="https://github.com/IxinorTyan/SuzuEmojy/releases"><img src="https://img.shields.io/github/v/release/IxinorTyan/SuzuEmojy?style=flat-square&color=brightgreen" alt="Release"></a>
+  <a href="https://github.com/keluocofe/SuzuEmojy/releases"><img src="https://img.shields.io/github/v/release/keluocofe/SuzuEmojy?include_prereleases&style=flat-square&color=brightgreen" alt="Release"></a>
 </p>
 
 <p align="center">
-  <a href="#-suzuemojy-cn"><b>简体中文</b></a> | <a href="#-suzuemojy-en"><b>English</b></a>
+  <a href="#-suzuemojy-winui-3-简体中文"><b>简体中文</b></a> | <a href="#-suzuemojy-winui-3-english"><b>English</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/winui-panel.png" width="82%" alt="WinUI 3 粉色快捷面板">
 </p>
 
 ---
 
-<span id="-suzuemojy-cn"></span>
+<span id="-suzuemojy-winui-3-简体中文"></span>
 
-## 🥟 SuzuEmojy (简体中文)
+## 🥟 SuzuEmojy (WinUI 3 · 简体中文)
 
-> **专为 Windows 打造的本地表情包管理利器**  
-> 快速搜索、智能整理、一键发送，让收藏多年的表情包真正用起来。
+> **为 Windows 打造的本地表情包管理工具，全新 WinUI 3 粉色快捷面板**  
+> 按下快捷键唤出面板，搜索、点选、发送一气呵成；所有数据只保存在本机。
 
-当前分支是 Windows 2.x（WPF），解压即用，不依赖 Python 或 Qt。见 [前端说明](docs/windows-native-frontend.md) 和 [本地封包](docs/windows-packaging.md)。下方部分演示图片来自 1.x；旧版源码在对应的 Git 标签。
+本仓库是 [IxinorTyan/SuzuEmojy](https://github.com/IxinorTyan/SuzuEmojy) 的 fork（GPL-3.0），在保留原有 WPF 前端的同时新增了完整的 **WinUI 3 前端**（`winui_frontend/`）：按设计参考图复刻的粉色快捷面板、迷你快速面板、表情库管理页，以及支持**键盘监听录入、独立设置**的双全局热键。
 
-> **WinUI 3 面板（新增）**：`winui_frontend/` 提供按设计图实现的粉色快速表情面板，以及从侧边栏顶部吉祥物按钮打开的「表情库」管理页。支持收藏与分类夹（置顶/图标/拖动排序）、中文标签检索与搜索历史/标签补全、智能分类、图标/文字侧栏、悬停大图与动图预览、`Ctrl+滚轮` 缩放、本地与剪贴板导入、文件夹自动扫描归类、ZIP 资源包导入/导出/分卷、QQ 聊天表情扫描/导入/导出/清理、相似图片去重、查找相似版本与并排合并、识别图中文字（Windows OCR）、本地 AI 标签、多选与批量操作、回收站与撤销（不再彻底删除）、托盘图标与暂停热键、双全局热键键盘监听独立设置、迷你快速面板（最近/常用/收藏）、开机自启隐藏启动、分区设置页（含外观模式/系统字体/关闭动画）、参考图中的隐藏选项、Win11 小圆角边框开关，以及从 50% 到 250% 的面板 DPI 缩放。构建、运行与发行版打包见 [WinUI 3 面板说明](winui_frontend/README.md)；本版变化见 [WinUI 发行说明](docs/winui-release-notes.md)；迁移审计与剩余项见 [WinUI 迁移资料](docs/winui-migration/README.md)。
-
-💬 **QQ 交流群**：`834586488`（欢迎进群交流心得、反馈 Bug、催更以及分享好看好玩的表情包！）
+### 📸 界面预览
 
 <p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E6%97%A5%E9%97%B4ui.png" width="48%" alt="日间模式">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%A4%9C%E9%97%B4ui.png" width="48%" alt="夜间模式">
+  <img src="docs/winui-panel.png" width="48%" alt="粉色快捷面板">
+  <img src="docs/winui-mini-panel.png" width="23%" alt="迷你快速面板">
 </p>
-
-### 💡 为什么会有 SuzuEmojy？
-
-平时聊天软件里的表情包越来越多，几百张、几千张图片散落在各个硬盘目录里。每次想找一张应景的图都要翻找半天；浏览器里的图片不好直接保存；下载下来的 WebP/WebM 动图拖进聊天框又经常变成文件无法发送……
-
-最主要的是，开发者常年多账号切换使用，但平台账号间的表情包互不相通，用起来十分折磨，于是在电脑本地存了巨量的表情。为了彻底解决这些困扰，让表情包管理变得轻松优雅，SuzuEmojy 应运而生。
-
 <p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/QQ%E6%8B%96%E6%8B%BD.gif" width="80%" alt="快速添加">
+  <img src="docs/winui-panel-manager.png" width="48%" alt="表情库管理页">
+  <img src="docs/winui-panel-hotkeys.png" width="48%" alt="快捷键独立设置与键盘监听录入">
 </p>
 
----
+### ✨ 新版 UI 亮点
 
-### ✨ 核心功能
+- **粉色快捷面板主题复刻**：面板底色 `#FCBDC2`，暗玫红侧栏 `#8F6770`；选中分类带四段阶梯渐变过渡到面板底色；侧栏顶部为圆形吉祥物按钮（进入表情库）；主区 5 列网格（每列 179 × 190），选中项为 8 px 浅奶白 `#FFF2E8` 描边方框；字号随图文比例在 33 / 30 / 38 之间切换，支持 50%–250% 面板 DPI 缩放和 Win11 小圆角开关。
+- **双全局热键，独立设置 + 键盘监听**：「唤醒快捷键」（默认 `Ctrl + Shift + E`）与「快速面板快捷键」（默认 `Alt + 2`）各自独立。在 **表情库 → 设置 → 快捷键** 中点击快捷键框即进入键盘监听模式，直接按下组合键即可录入；实时预览修饰键，自动检查组合键冲突与系统占用，支持 `Esc` 取消、`Backspace` 清除停用、单独「恢复默认」，录入后立即写入 `config.json` 并重新注册，无需重启。托盘菜单还可一键暂停/恢复热键。
+- **迷你快速面板**：按 `Alt + 2` 或托盘「最近使用」在光标附近弹出，提供「最近 / 常用 / 收藏」三个页签和全库搜索，方向键选择、`Enter` 发送、`Esc` 收起，右上角可展开完整面板。
+- **表情库管理页**：点击侧栏顶部吉祥物按钮打开。支持分类夹（置顶、图标/文字侧栏、自定义图标、拖动排序）、收藏、智能分类（最近使用 / 最近添加 / 高频使用 / 未分类 / 无标签 / 动图与自定义规则）、同义词实时搜索与搜索历史/标签补全、悬停大图与动图预览、`Ctrl + 滚轮` 无级缩放、多选与批量操作。
+- **管理与创作工具**：查找相似版本并排合并、感知哈希去重、Windows 本地 OCR 识别图中文字、本地 AI 标签推荐（纯本机 k-NN，不上传图片）、回收站与撤销、资源包（ZIP）导入/导出/分卷、本地图片与文件夹自动扫描归类、从剪贴板添加、QQ 聊天表情扫描、微信聊天表情扫描、Telegram 贴纸包下载、局域网同步。
+- **现代化设置页**：五个分区——常规 / 外观 / 快捷键 / 导入与发送 / 图库维护与关于；可设置外观模式、系统字体、关闭动画、隐藏与收起行为、预览尺寸与延迟、缩略图大小、开机自启隐藏启动等。
+- **完全本地化**：图片、标签、配置与缓存均保存在程序目录的 `data/` 下，与 WPF 2.1.2 共用同一图库格式（同一时间仅由一个前端打开）。
 
-#### ⌨️ 全局快捷呼出，即点即发
-- **主面板快速呼出**：无论当前在使用什么软件，按下全局快捷键（默认 `Ctrl + Shift + E`，可在设置中自定义）即可秒速唤起表情面板。选择表情后自动粘贴回原聊天窗口（如遇焦点切换问题，表情也已保存在剪切板中，随时可 `Ctrl + V`）。
-- **极速快捷窗口 (Quick Panel)**：按下快捷键（默认 `Ctrl + Shift + D` / `Alt + 2`，可自定义）快速唤出迷你面板，支持对打过 Tag 关键词的表情实时速搜，并按时间顺序列出最近使用的表情（默认展示 30 个，可在设置中自定义 1~999）。
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%BF%AB%E6%8D%B7%E9%94%AE.gif" width="80%" alt="全局快捷键唤出">
-</p>
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%BF%AB%E6%8D%B7%E7%AA%97%E5%8F%A3.gif" width="80%" alt="快捷窗口">
-</p>
-
-#### 🚀 极速导入，丝滑流畅
-- **海量图库无感加载**：即使一次性导入上千张图片，界面依然流畅丝滑，无需等待漫长的全部加载。
-- **按目录自动归类**：支持直接把整理好的本地目录拖入主界面，程序将自动创建同名分类夹并完成归类。
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%AF%BC%E5%85%A5.gif" width="80%" alt="极速导入">
-</p>
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%A4%B9.gif" width="80%" alt="按目录自动归类导入">
-</p>
-
-#### 🔍 实时标签搜索，比翻目录快得多
-- 支持为表情添加自定义关键词与标签（Tag），边输边搜，毫秒级实时过滤。
-- 告别漫无目的的翻找，真正做到“想找什么立刻找到”。
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E6%90%9C%E7%B4%A2.gif" width="80%" alt="实时搜索">
-</p>
-
-#### 📂 自由整理与批量操作
-- **自由拖拽**：支持在图库内直接拖动图片自定义排序，拖拽图片至左侧分类夹快速归类。
-- **批量处理**：支持多选进行批量删除、批量导出、批量添加到分类夹或移出分类夹。
-- **上传图片辅助**：在主图库右键表情，选择“在资源管理器中显示”可打开目录并选中图片；选择“复制文件路径”后，可将路径粘贴到平台上传窗口的“文件名”栏。
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E6%8B%96%E5%8A%A8%E6%95%B4%E7%90%86.gif" width="80%" alt="拖拽整理">
-</p>
-
-#### 📥 全网扒图与格式自动转码
-- **剪贴板一键收藏**：网页或聊天软件中复制图片后，在主界面直接粘贴导入（注：部分平台如 B 站评论区动图需点击放大加载后复制）。
-- **复制 URL 下载**：支持复制网络图片直链自动尝试下载。
-- **格式自动转码**：许多网页动图（WebP、WebM）直接拖入聊天软件会变成文件发送。SuzuEmojy 支持自动重新编码转为正规图片；另存为到程序目录下的 `data/inbox` 目录也能自动触发监听转换并导入。
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E6%89%92%E5%9B%BE.gif" width="80%" alt="扒图导入">
-</p>
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%A4%8D%E5%88%B6url.gif" width="80%" alt="URL下载">
-</p>
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/telegram.gif" width="80%" alt="Telegram动图转码导入">
-</p>
-
-#### 🛠️ 丰富的高级工具集
-- **QQ 本地表情扫描**：一键扫描并提取本地 QQNT 客户端缓存与收藏表情。
-- **Telegram 贴纸包下载**：支持解析与批量下载 TG 贴纸包，自动将 `.tgs` / `.webm` 等格式转码为常用动图与图片。
-- **智能查重与去重**：基于图像特征感知算法，自动识别并清理重复或高度相似的表情包。
-- **表情包导入与导出**：支持打包导出分享包，更换电脑或与好友分享一键搞定。
-
-#### ✨ Fluent Design 与交互细节
-- **现代美观 UI**：支持 Windows 11 云母（Mica）磨砂半透明特效，完美支持日间/夜间深浅主题自适应。
-- **缩略图平滑缩放**：按住 `Ctrl + 鼠标滚轮` 可无级缩放表情卡片大小。
-- **高清悬停预览**：鼠标悬停在表情卡片上超过指定时间（可在设置中调节），自动弹出高清动图浮层。
-- **侧边栏双模式**：双击侧边栏“全部表情”可在“列表模式”与“网格模式”之间自由切换。
-- **数据完全本地化**：零隐私泄露风险，所有数据和图片均保存在程序自身的 `data` 目录下，换机迁移只需完整复制 `data` 目录。
-
----
-
-### ⌨️ 常用快捷键与操作速查
+### ⌨️ 快捷键与操作速查
 
 | 操作 / 快捷键 | 功能说明 | 备注 |
 | :--- | :--- | :--- |
-| `Ctrl + Shift + E` | 呼出 / 隐藏表情主面板 | 默认快捷键，可在“设置”中自定义 |
-| `Ctrl + Shift + D` / `Alt + 2` | 唤出迷你快捷搜索窗口 (Quick Panel) | 默认快捷键，可在“设置”中自定义 |
-| `Ctrl + 鼠标滚轮` | 缩放表情卡片 / 缩略图大小 | 支持平滑无级缩放 |
-| `双击 "全部表情"` | 切换侧边栏展示形态 | 在“列表模式”与“网格卡片模式”间切换 |
-| `鼠标悬停表情` | 弹出高清动图预览窗口 | 悬停触发延迟可在“设置”中自定义 |
+| `Ctrl + Shift + E` | 唤出 / 隐藏完整快捷面板 | 默认值，可在「设置 → 快捷键」中单独重设 |
+| `Alt + 2` | 唤出迷你快速面板（最近 / 常用 / 收藏） | 默认值，可独立重设 |
+| `方向键` | 移动选中框 | 搜索词非空时 `←` `→` 留给光标 |
+| `Shift + 方向键` | 上一页 / 下一页 | 完整面板内 |
+| `1`–`9` | 切换到对应分类页 | 搜索词为空时 |
+| `Enter` / 双击贴纸 | 发送当前选中的贴纸 | 发送后按设置决定是否收起 |
+| `Ctrl + V` | 从剪贴板添加图片 | 搜索词为空时导入剪贴板图片 |
+| `Ctrl + 鼠标滚轮` | 缩放表情缩略图 | 表情库内 40–300 无级缩放 |
+| `Esc` | 关闭弹层 / 清空搜索 / 收起面板 | 逐级退出 |
 
----
+**自定义快捷键**：打开表情库 → 齿轮「设置」→「快捷键」→ 点击「唤醒快捷键」或「快速面板快捷键」输入框进入键盘监听模式（框内显示「请按下快捷键…」，按住修饰键时实时预览 `Ctrl + Shift + …`）→ 按下新的组合键完成录入。组合键需包含 `Ctrl` / `Alt` / `Win` 之一再按非修饰键，或 `Shift` + `F1`–`F24`（`F12` 除外）。监听时 `Esc` 取消、`Backspace` / `Delete` 清除并停用、`Tab` 结束监听；每个热键都有独立的「恢复默认」按钮。
 
 ### 📥 下载与安装
 
-1. 从 [GitHub Releases](https://github.com/IxinorTyan/SuzuEmojy/releases) 下载 Windows 2.x 的 `system-runtime.zip`，尚无 2.x 版本时可按下文自行封包。
-2. 解压到新目录。**从 Windows 1.x 便携版迁移：**退出新旧版本，把旧版 `bin\data` 整个复制到新版外层（与 `SuzuEmojy.exe` 同级）；如果外层已有 `data`，先改名备份，不要合并；放好后启动新版，等首次后台维护完成。
-3. 全新安装直接运行外层的 `SuzuEmojy.exe`，不自动下载运行库。换电脑或使用自定义图库路径，见 [图库迁移说明](docs/windows-packaging.md#使用已经封好的-zip)。
+1. 前往 [GitHub Releases](https://github.com/keluocofe/SuzuEmojy/releases) 下载最新预发布版：
+   - `SuzuEmojy-WinUI-2.1.2-win-x64.zip`
+   - `SuzuEmojy-WinUI-2.1.2-win-x64.zip.sha256`（校验文件）
+2. 解压到任意目录，双击 `SuzuEmojy.WinUI.exe` 即可运行。首次启动会自动创建 `data\` 目录。
+3. 运行环境：Windows 10 1809 及以上 x64，需要安装 **.NET 8 Desktop Runtime（x64）**；Windows App SDK 已自包含部署，无需另外安装。
+4. 迁移旧图库：退出所有前端后，把原来的 `data\` 目录复制到 `SuzuEmojy.WinUI.exe` 同级目录即可（WinUI 与 WPF 2.1.2 共用同一数据格式，请勿同时打开两者）。
 
----
+校验压缩包（PowerShell）：
 
-### 🥟 关于默认表情包
+```powershell
+Get-FileHash .\SuzuEmojy-WinUI-2.1.2-win-x64.zip -Algorithm SHA256
+# 与 SuzuEmojy-WinUI-2.1.2-win-x64.zip.sha256 中的值比对
+```
 
-**Suzu** 是本项目的吉祥物和 1.x 的预置表情包。Windows 2.x 便携包不自带图库；可从旧图库迁移或自行导入。
-
----
+> 当前发行版为预发布（Pre-release），以免影响上游 WPF 客户端的自动更新检查。
 
 ### 💻 开发者指南
 
-双击仓库根目录的 [`build_windows.bat`](build_windows.bat) 按项目版本号自动封包。首次构建的工具链、手动参数和 Release 附件见 [Windows 封包说明](docs/windows-packaging.md)。源码运行和测试见 [Windows 前端说明](docs/windows-native-frontend.md)。
+**环境要求**：Windows 10 1809+ x64、.NET 8 SDK、Windows App SDK 相关 NuGet 包（首次构建自动还原）、PowerShell 5.1+。
 
----
+```powershell
+# 构建 WinUI 3 前端（Debug / Release）
+powershell -ExecutionPolicy Bypass -File .\build_winui.ps1 -Configuration Release
+
+# 生成发行版目录 + ZIP + SHA-256（输出到 dist\winui-packages\）
+powershell -ExecutionPolicy Bypass -File .\scripts\package_winui_release.ps1 -Configuration Release
+
+# 构建共享运行层的 WPF 前端
+dotnet build .\win_frontend\SuzuEmojy.Windows.csproj -c Release -p:UseSystemWindowsRuntime=true
+```
+
+- WinUI 3 面板详细说明：[winui_frontend/README.md](winui_frontend/README.md)
+- 本版发行说明：[docs/winui-release-notes.md](docs/winui-release-notes.md)
+- 迁移覆盖与剩余项：[docs/winui-migration/README.md](docs/winui-migration/README.md)
+- 原 WPF 前端说明：[docs/windows-native-frontend.md](docs/windows-native-frontend.md) ｜ [docs/windows-packaging.md](docs/windows-packaging.md)
 
 ### 📁 目录结构
 
 ```text
 SuzuEmojy/
-├── build_windows.bat     # 双击封包
-├── build_windows.ps1     # 封包实现
-├── build_winui.ps1       # WinUI 3 面板构建脚本
-├── win_frontend/         # 原生界面和业务逻辑
-├── winui_frontend/       # WinUI 3 粉色快捷表情面板与表情库管理页
-├── win_frontend_tests/   # 原生回归测试
-├── win_launcher/         # 便携启动器
-├── win_updater/          # Windows 2.x 更新器
-└── scripts/              # 原生依赖构建工具
+├── build_winui.ps1        # WinUI 3 前端构建脚本
+├── build_windows.bat      # 原 WPF 前端封包（双击）
+├── build_windows.ps1      # 原 WPF 封包实现
+├── winui_frontend/        # WinUI 3 粉色快捷面板、迷你面板与表情库管理页
+├── win_frontend/          # 共享运行层与原 WPF 前端
+├── win_frontend_tests/    # 原生回归测试
+├── win_launcher/          # 便携启动器
+├── win_updater/           # Windows 2.x 更新器
+├── scripts/               # 构建工具与 WinUI 发行版打包脚本
+├── docs/                  # 文档与 WinUI 截图
+└── assets/                # 项目素材
 ```
 
----
+### 🖥️ 原 WPF 前端（仍保留）
+
+仓库中的 `win_frontend/` 仍是完整的 Windows 2.x WPF 前端（Fluent Design、Mica 半透明、日/夜主题、全局热键、标签搜索、QQ/TG 工具等），与 WinUI 3 前端共享图库读取、相似图、发送与导入管线。原有构建与发行方式不变，详见上方 WPF 文档链接。上游仓库与上游发行版见 [IxinorTyan/SuzuEmojy](https://github.com/IxinorTyan/SuzuEmojy)。
 
 ### 🤝 交流与反馈
 
-- 💬 **QQ 交流群**：**`834586488`**（欢迎加入交流使用心得、反馈 Bug、提出新功能建议或分享好玩的表情包）
-- 🐛 **Issue 反馈**：欢迎在 [GitHub Issues](https://github.com/IxinorTyan/SuzuEmojy/issues) 提交使用中遇到的问题和新功能建议。
-- 💡 **PR 贡献**：非常欢迎提交 Pull Request，一起让 SuzuEmojy 变得更好！
-
----
+- 🐛 **Issue 反馈**：欢迎在本仓库 [GitHub Issues](https://github.com/keluocofe/SuzuEmojy/issues) 反馈 WinUI 3 前端的问题与建议；原 WPF 前端问题可提交至 [上游 Issues](https://github.com/IxinorTyan/SuzuEmojy/issues)。
+- 💬 **QQ 交流群**：`834586488`（上游社区群，欢迎交流心得、反馈 Bug、分享表情包）。
+- 💡 **PR 贡献**：欢迎提交 Pull Request，一起让 SuzuEmojy 变得更好。
 
 ### 🙏 致谢与鸣谢
 
-本项目在开发过程中，参考与借鉴了以下优秀开源项目的思路与技术实现，在此向原作者们致以衷心的感谢：
+本项目基于 [IxinorTyan/SuzuEmojy](https://github.com/IxinorTyan/SuzuEmojy)（GPL-3.0）修改，保留原项目全部致谢：
 
-- **[QQFavoriteExtract](https://github.com/VanillaNahida/QQFavoriteExtract)** (by [VanillaNahida](https://github.com/VanillaNahida))：为本项目的 QQNT 本地表情扫描、数据解析与提取导出功能提供了重要的实现思路与参考。
-- **[tg_sticker_downloader](https://github.com/Kiowx/tg_sticker_downloader)** (by [Kiowx](https://github.com/Kiowx))：为本项目的 Telegram 贴纸包解析、下载与转码处理功能提供了宝贵的技术借鉴。
-- **[wechat-emoticon-exporter](https://github.com/stilburn007/wechat-emoticon-exporter)** (by [stilburn007](https://github.com/stilburn007))：为 Windows 微信 4.x 表情缓存解密与只读会话密钥查找提供了算法参考（MIT）。
-- **[sticker-manager](https://github.com/wjiajian/sticker-manager)** (by [wjiajian](https://github.com/wjiajian))：其 Windows 微信拖放验收记录与标准拖放接收实现，为排查微信表情拖出时的空载荷问题提供了参考。
+- **[QQFavoriteExtract](https://github.com/VanillaNahida/QQFavoriteExtract)** (by [VanillaNahida](https://github.com/VanillaNahida))：QQNT 本地表情扫描、数据解析与提取导出的实现参考。
+- **[tg_sticker_downloader](https://github.com/Kiowx/tg_sticker_downloader)** (by [Kiowx](https://github.com/Kiowx))：Telegram 贴纸包解析、下载与转码处理的技术借鉴。
+- **[wechat-emoticon-exporter](https://github.com/stilburn007/wechat-emoticon-exporter)** (by [stilburn007](https://github.com/stilburn007))：Windows 微信 4.x 表情缓存解密与只读会话密钥查找算法参考（MIT）。
+- **[sticker-manager](https://github.com/wjiajian/sticker-manager)** (by [wjiajian](https://github.com/wjiajian))：微信拖放验收记录与标准拖放接收实现参考。
 
 #### ⚠️ 合规与正确使用声明
-1. **仅供个人学习与备份**：本项目提供的 QQ 表情扫描与 Telegram 贴纸下载等功能，仅用于用户对自己合法拥有或授权的表情数据进行本地备份、整理与学习交流。
-2. **遵守相关法规与平台规范**：请在遵守相关法律法规及对应平台服务条款的前提下使用本软件。
-3. **尊重原创版权**：表情包与贴纸资源的著作权及知识产权归原作者所有，请勿将获取的资源用于任何未经授权的商业用途或侵权传播。用户需自行承担因不当或违规使用而产生的法律责任。
 
----
+1. **仅供个人学习与备份**：QQ 表情扫描、微信表情扫描与 Telegram 贴纸下载等功能仅用于用户对自己合法拥有或授权的表情数据进行本地备份、整理与学习交流。
+2. **遵守相关法规与平台规范**：请在遵守相关法律法规及对应平台服务条款的前提下使用本软件。
+3. **尊重原创版权**：表情包与贴纸资源的著作权及知识产权归原作者所有，请勿用于未经授权的商业用途或侵权传播；用户需自行承担因不当或违规使用产生的法律责任。
 
 ### 📄 许可证
 
@@ -197,181 +149,68 @@ SuzuEmojy/
 
 ---
 
-<span id="-suzuemojy-en"></span>
+<span id="-suzuemojy-winui-3-english"></span>
 
-## 🥟 SuzuEmojy (English)
+## 🥟 SuzuEmojy (WinUI 3 · English)
 
-[Back to Chinese version (返回中文版)](#-suzuemojy-cn)
+[Back to Chinese version (返回中文版)](#-suzuemojy-winui-3-简体中文)
 
-> **A local meme and emoji sticker manager focused on Windows**  
-> Fast search, categorized organization, and one-click sending—making your meme collection of years truly useful.
+> **A local meme and emoji sticker manager for Windows, now with a WinUI 3 pink quick panel**  
+> Press a hotkey, search, select, and send — everything stays on your PC.
 
-> **WinUI 3 panel (new)**: `winui_frontend/` contains a pink quick sticker panel and a full sticker-library manager opened from the mascot button, built with WinUI 3. It supports favorites and categories (pinning, icons, drag ordering), live Chinese tag search with history and completion, smart filters, icon/text sidebar, hover previews with animated stickers, Ctrl+wheel zoom, local and clipboard import, automatic folder scanning with category assignment, ZIP resource-package import/export/splitting, QQ chat-sticker discovery/import/export/cleanup, perceptual-hash duplicate detection, find-similar-versions with side-by-side merging, Windows OCR text recognition, local AI tag suggestions, multi-selection and batch operations, recycle bin with undo, system tray with hotkey pause/resume, two independently recorded global hotkeys, a mini quick panel (recent/frequent/favorites), hidden autostart, a sectioned settings page (appearance mode, system font, disable animations), Windows-style hide-on-leave/focus-loss options, a toggleable small window radius, and DPI-based panel scaling from 50% to 250%. See the [WinUI 3 panel guide](winui_frontend/README.md) for build/run and release packaging instructions, the [WinUI release notes](docs/winui-release-notes.md) for this release, and the [WinUI migration notes](docs/winui-migration/README.md) for the coverage audit and remaining gaps.
+This repository is a fork of [IxinorTyan/SuzuEmojy](https://github.com/IxinorTyan/SuzuEmojy) (GPL-3.0). It keeps the original WPF frontend and adds a complete **WinUI 3 frontend** (`winui_frontend/`): a pink quick panel based on the design reference, a mini quick panel, a full sticker-library manager, and two independently configurable global hotkeys recorded by listening to the keyboard.
 
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E6%97%A5%E9%97%B4ui.png" width="48%" alt="Day Mode">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%A4%9C%E9%97%B4ui.png" width="48%" alt="Night Mode">
-</p>
+### ✨ UI Highlights
 
-### 💡 Why SuzuEmojy?
+- **Pink quick panel theme**: `#FCBDC2` panel background, dark rose `#8F6770` sidebar with a four-step gradient on the selected category, circular mascot button on top of the sidebar (opens the sticker library), 5-column grid (179 × 190 per cell), 8 px cream `#FFF2E8` selection frame, font size 33 / 30 / 38 following the image/text ratio, 50%–250% panel DPI scaling, and a Win11 small-corner toggle.
+- **Two independent global hotkeys with key-capture recording**: the main-panel hotkey (default `Ctrl + Shift + E`) and quick-panel hotkey (default `Alt + 2`) are configured separately in **Sticker Library → Settings → Hotkeys**. Click a hotkey box to enter keyboard-listening mode and press the new combination; modifier keys preview live, conflicts and system occupation are validated, `Esc` cancels, `Backspace` clears, each hotkey has its own Reset Default button, and changes are saved to `config.json` and re-registered immediately. The tray menu can pause/resume both hotkeys.
+- **Mini quick panel**: press `Alt + 2` or choose "Recent" from the tray to open a compact panel near the cursor with Recent / Frequent / Favorites tabs and full-library search; arrow keys select, `Enter` sends, `Esc` closes, and the expand button opens the full panel.
+- **Sticker library manager**: opened from the mascot button. Categories (pinning, icon/text sidebar, custom icons, drag ordering), favorites, smart filters (recent, newly added, frequent, uncategorized, untagged, animated, plus custom rules), live Chinese tag search with synonyms, search history and tag completion, hover preview with animations, `Ctrl + wheel` zoom, multi-select and batch actions.
+- **Tools**: find similar versions and merge side by side, perceptual-hash duplicate detection, Windows local OCR, local AI tag suggestions (on-device k-NN, no uploads), recycle bin with undo, ZIP resource packs (import/export/split), local image and folder import with automatic category assignment, clipboard import, QQ and WeChat chat-sticker scanning, Telegram sticker pack download, and LAN sync.
+- **Modern settings page**: five sections — General / Appearance / Hotkeys / Import & Send / Library Maintenance & About — including appearance mode, system font, disable animations, hide behaviors, preview size/delay, thumbnail size, hidden autostart, and more.
+- **Fully local**: images, tags, settings and caches live in the `data/` folder beside the executable, sharing the 2.1.2 library format with the WPF frontend (only one frontend may open it at a time).
 
-Stickers and memes in chat applications keep increasing. Hundreds or thousands of pictures are scattered across various folders. Every time you want to find a picture, you have to spend a long time searching. Images on web browsers are difficult to save directly, and downloaded WebP/WebM files often turn into file attachments rather than stickers when dragged into chat windows.
-
-Most importantly, the developer constantly switches between multiple accounts, but sticker collections cannot be shared across accounts. As a result, huge numbers of memes were stored locally on the PC. SuzuEmojy was born to solve all these troubles and make meme management effortless and pleasant.
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/QQ%E6%8B%96%E6%8B%BD.gif" width="80%" alt="Quick Add">
-</p>
-
----
-
-### ✨ Features
-
-#### ⌨️ Global Hotkey Callout & One-Click Send
-- **Main Window Callout**: No matter what software you are currently using, press the global hotkey (default: `Ctrl + Shift + E`, customizable) to immediately open the emoji panel. Selecting an image automatically pastes it into your previous chat window (if focus is lost, the sticker remains safely copied to your clipboard ready for `Ctrl + V`).
-- **Quick Search Panel (Quick Box)**: Press the hotkey (default: `Ctrl + Shift + D` / `Alt + 2`, customizable) to quickly summon a mini search bar. Instantly search emojis that have keywords/tags, and view recently used emojis sorted chronologically (default: 30, customizable: 1–999).
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%BF%AB%E6%8D%B7%E9%94%AE.gif" width="80%" alt="Global Hotkey">
-</p>
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%BF%AB%E6%8D%B7%E7%AA%97%E5%8F%A3.gif" width="80%" alt="Quick Box">
-</p>
-
-#### 🚀 Fast Import & Smooth Browsing
-- **Smooth Massive Loading**: Even when importing thousands of images, the interface remains smooth and responsive without sluggishness.
-- **Smart Folder Categorization**: Directly drag categorized folders into the window; SuzuEmojy will automatically create matching categories and import images.
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%AF%BC%E5%85%A5.gif" width="80%" alt="Fast Import">
-</p>
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%A4%B9.gif" width="80%" alt="Folder Import">
-</p>
-
-#### 🔍 Real-Time Tag Search
-- Add custom keywords and tags to your memes for instant real-time filtering as you type.
-- Truly find whatever you want right away without browsing through folders.
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E6%90%9C%E7%B4%A2.gif" width="80%" alt="Search">
-</p>
-
-#### 📂 Flexible Organization & Batch Operations
-- **Drag-and-Drop Sorting**: Drag memes to customize order, or drag them directly into sidebar categories to reorganize.
-- **Batch Management**: Multi-select support for batch deletion, batch export, and batch moving between categories.
-- **Upload Helpers**: Right-click a sticker in the main gallery and choose "Show in File Explorer" to open its folder with the image selected, or "Copy file path" to paste its path into an upload dialog's "File name" field.
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E6%8B%96%E5%8A%A8%E6%95%B4%E7%90%86.gif" width="80%" alt="Drag & Drop">
-</p>
-
-#### 📥 One-Click Web Capture & Format Auto Re-Encoding
-- **Clipboard Import**: Copy images from web pages or chat apps and paste them directly into SuzuEmojy (Note: animated images in Bilibili comments only load when clicked, so expand them before copying).
-- **URL Download**: Copy image URLs to automatically download and parse them.
-- **Format Conversion**: Many web images (WebP, WebM) turn into raw file attachments in chat apps. SuzuEmojy automatically re-encodes them so they function properly as sticker images; saving files directly into `data/inbox` will also trigger automatic conversion and import.
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E6%89%92%E5%9B%BE.gif" width="80%" alt="Image Scraper">
-</p>
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/%E5%A4%8D%E5%88%B6url.gif" width="80%" alt="URL Download">
-</p>
-
-<p align="center">
-  <img src="https://github.com/IxinorTyan/SuzuEmojy/blob/main/assets/telegram.gif" width="80%" alt="Telegram WebM Conversion">
-</p>
-
-#### 🛠️ Advanced Toolset
-- **QQ Local Emoji Scanner**: Scan and extract cached and favorited emojis directly from local QQNT client data.
-- **Telegram Sticker Pack Downloader**: Easily parse and batch download Telegram sticker packs, with automatic conversion for `.tgs` and `.webm` formats.
-- **Smart Duplicate Detection**: Feature-aware perceptual hashing algorithms identify and clean duplicate or near-identical memes.
-- **Emoji Pack Import & Export**: Export categories into standalone exchange packages for easy sharing or migration.
-
-#### ✨ Modern Fluent Design & Interaction Details
-- **Windows 11 Mica Styling**: Elegant translucent Mica visual effects with native Light and Dark theme adaptation.
-- **Smooth Thumbnail Zooming**: Hold `Ctrl + Mouse Wheel` to smoothly zoom sticker card sizes.
-- **HD Hover Preview**: Hover over any sticker card to display a high-resolution floating preview with instant animated playback.
-- **Dual Sidebar Layout**: Double-click "All Emojis" in the sidebar to toggle between "List Mode" and "Grid Card Mode".
-- **100% Local Storage**: Zero cloud upload and no privacy concerns. All data is saved in the local `data/` folder; migrating to another PC is as simple as copying the folder.
-
----
-
-### ⌨️ Common Shortcuts & Interactions
+### ⌨️ Shortcuts
 
 | Action / Shortcut | Description | Notes |
 | :--- | :--- | :--- |
-| `Ctrl + Shift + E` | Summon / Hide main emoji panel | Default shortcut, customizable in Settings |
-| `Ctrl + Shift + D` / `Alt + 2` | Summon mini quick search panel (Quick Box) | Default shortcut, customizable in Settings |
-| `Ctrl + Mouse Wheel` | Smoothly zoom emoji card thumbnails | Works in both gallery and sidebar grid mode |
-| `Double click "All Emojis"` | Switch sidebar between List Mode and Grid Mode | Toggle whenever you want |
-| `Hover over sticker` | Floating high-resolution / animation preview | Hover delay can be customized in Settings |
+| `Ctrl + Shift + E` | Show / hide the full quick panel | Default; customize in Settings → Hotkeys |
+| `Alt + 2` | Show the mini quick panel (Recent / Frequent / Favorites) | Default; configured independently |
+| `Arrow keys` | Move selection | `←` / `→` move the caret while searching |
+| `Shift + Arrow keys` | Previous / next page | In the full panel |
+| `1`–`9` | Switch to the corresponding category page | When the search box is empty |
+| `Enter` / double-click | Send the selected sticker | Whether the panel hides afterwards follows settings |
+| `Ctrl + V` | Import an image from the clipboard | When the search box is empty |
+| `Ctrl + Mouse wheel` | Smoothly zoom sticker thumbnails | 40–300 in the library |
+| `Esc` | Close popup / clear search / hide panel | Step by step |
 
----
+**Recording a hotkey**: open Sticker Library → Settings (gear) → Hotkeys, click the "Wake hotkey" or "Quick panel hotkey" box to enter listening mode (the box shows "Press a hotkey…" and previews held modifiers as `Ctrl + Shift + …`), then press the new combination. A combination needs `Ctrl`, `Alt` or `Win` plus a non-modifier key, or `Shift` + `F1`–`F24` (except `F12`). While listening, `Esc` cancels, `Backspace` / `Delete` clears and disables the hotkey, and each hotkey has its own Reset Default button.
 
 ### 📥 Download & Getting Started
 
-1. Download the Windows 2.x `system-runtime.zip` from [GitHub Releases](https://github.com/IxinorTyan/SuzuEmojy/releases), or build it below if a 2.x release is not available.
-2. Extract the archive into a new folder. **Migrating from Windows 1.x portable:** Close both versions and copy the entire old `bin\data` folder next to the new `SuzuEmojy.exe`; if an outer `data` folder already exists, rename it as a backup and don't merge the folders; then start 2.x and wait for the first background maintenance to finish.
-3. For a fresh install, run the outer `SuzuEmojy.exe`. It does not download a runtime. For moving to another PC or using a custom library location, see the [library migration guide](docs/windows-packaging.md#使用已经封好的-zip).
+1. Download the latest pre-release from [GitHub Releases](https://github.com/keluocofe/SuzuEmojy/releases): `SuzuEmojy-WinUI-2.1.2-win-x64.zip` and `SuzuEmojy-WinUI-2.1.2-win-x64.zip.sha256`.
+2. Extract it anywhere and run `SuzuEmojy.WinUI.exe`. A `data\` folder is created on first launch.
+3. Requirements: Windows 10 1809+ x64 and **.NET 8 Desktop Runtime (x64)**. Windows App SDK is bundled.
+4. To migrate an existing library, close all frontends and copy your old `data\` folder next to `SuzuEmojy.WinUI.exe`. The WinUI and WPF 2.1.2 frontends share the same library format — do not open both at the same time.
 
----
+### 💻 Build from Source
 
-### 🥟 About Default Emoji Pack
+```powershell
+# Build the WinUI 3 frontend
+powershell -ExecutionPolicy Bypass -File .\build_winui.ps1 -Configuration Release
 
-**Suzu** is the mascot and the default sticker pack from 1.x. The Windows 2.x portable ZIP does not include a gallery; migrate an existing one or import your own stickers.
+# Create the release folder, ZIP and SHA-256 (under dist\winui-packages\)
+powershell -ExecutionPolicy Bypass -File .\scripts\package_winui_release.ps1 -Configuration Release
 
----
-
-### 💻 Developer Guide
-
-Double-click [`build_windows.bat`](build_windows.bat) to build a package using the project version. See the [Windows packaging guide](docs/windows-packaging.md) for build prerequisites, command-line options and release assets, and the [frontend guide](docs/windows-native-frontend.md) for development and tests.
-
----
-
-### 📁 Project Structure
-
-```text
-SuzuEmojy/
-├── build_windows.bat     # Double-click to build a ZIP
-├── build_windows.ps1     # Packaging implementation
-├── build_winui.ps1       # WinUI 3 panel build script
-├── win_frontend/         # Native UI and application logic
-├── winui_frontend/       # WinUI 3 quick sticker panel and library manager
-├── win_frontend_tests/   # Native regression tests
-├── win_launcher/         # Portable launcher
-├── win_updater/          # Windows 2.x updater
-└── scripts/              # Native dependency build tools
+# Build the shared WPF frontend
+dotnet build .\win_frontend\SuzuEmojy.Windows.csproj -c Release -p:UseSystemWindowsRuntime=true
 ```
 
----
+See the [WinUI 3 panel guide](winui_frontend/README.md), [release notes](docs/winui-release-notes.md), [migration notes](docs/winui-migration/README.md), [WPF frontend guide](docs/windows-native-frontend.md) and [packaging guide](docs/windows-packaging.md).
 
-### 🤝 Contribution & Feedback
+### 🤝 Feedback, Acknowledgments & License
 
-- 🐛 **Submit Issues**: Bug reports and feature suggestions are welcome on [GitHub Issues](https://github.com/IxinorTyan/SuzuEmojy/issues).
-- 💡 **Pull Requests**: Contributions and improvements are warmly appreciated!
-
----
-
-### 🙏 Acknowledgments
-
-During development, we referenced and learned from the ideas and implementations of the following excellent open-source projects. We express our sincere gratitude to their authors:
-
-- **[QQFavoriteExtract](https://github.com/VanillaNahida/QQFavoriteExtract)** (by [VanillaNahida](https://github.com/VanillaNahida)): Provided great inspiration and references for local QQNT emoji scanning, parsing, and extraction workflows.
-- **[tg_sticker_downloader](https://github.com/Kiowx/tg_sticker_downloader)** (by [Kiowx](https://github.com/Kiowx)): Provided valuable technical inspiration for Telegram sticker pack parsing, downloading, and conversion.
-- **[wechat-emoticon-exporter](https://github.com/stilburn007/wechat-emoticon-exporter)** (by [stilburn007](https://github.com/stilburn007)): Provided algorithm references for Windows WeChat 4.x emoticon cache decryption and read-only session key discovery (MIT).
-- **[sticker-manager](https://github.com/wjiajian/sticker-manager)** (by [wjiajian](https://github.com/wjiajian)): Its Windows WeChat drag-and-drop validation records and standard drop receiver implementation helped investigate empty payloads when dragging stickers out of WeChat.
-
-#### ⚠️ Fair Use & Compliance Statement
-1. **Personal Backup & Learning Only**: The emoji scanning and sticker downloading features in this project are strictly intended for users to backup, organize, and manage their own legitimately accessed emoji/sticker assets locally for personal study.
-2. **Platform & Legal Compliance**: Please use this software in full compliance with applicable laws, regulations, and platform Terms of Service.
-3. **Respect Intellectual Property**: The copyright and intellectual property rights of all stickers, memes, and artwork belong to their original creators. Do not use acquired assets for unauthorized commercial purposes or infringing redistribution. Users are solely responsible for any misuse.
-
----
-
-### 📄 License
-
-This project is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
+- **Issues**: report WinUI 3 frontend issues in this fork's [GitHub Issues](https://github.com/keluocofe/SuzuEmojy/issues); WPF/upstream issues belong to [upstream Issues](https://github.com/IxinorTyan/SuzuEmojy/issues).
+- **Acknowledgments**: this fork builds on [IxinorTyan/SuzuEmojy](https://github.com/IxinorTyan/SuzuEmojy), and keeps the upstream thanks to [QQFavoriteExtract](https://github.com/VanillaNahida/QQFavoriteExtract), [tg_sticker_downloader](https://github.com/Kiowx/tg_sticker_downloader), [wechat-emoticon-exporter](https://github.com/stilburn007/wechat-emoticon-exporter) and [sticker-manager](https://github.com/wjiajian/sticker-manager).
+- **Fair use**: scanning and downloading features are only for backing up and organizing your own legitimately owned or authorized sticker data. Respect platform terms and original creators' copyright.
+- **License**: [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
